@@ -174,12 +174,8 @@ class Hook_Removal {
 	 * @return array<string|int, array{function:(string|array{0:(string|object), 1:string}), accepted_args:int}>
 	 */
 	protected function registered_hooks(): array {
-		return \array_filter(
-			$this->registered_hooks[ $this->handle ]->callbacks[ $this->priority ],
-			function ( array $callback ) {
-				return \array_key_exists( 'function', $callback );
-			}
-		);
+		/** @var array<string|int, array{function:(string|array{0:(string|object), 1:string}), accepted_args:int}> */
+		return $this->registered_hooks[ $this->handle ]->callbacks[ $this->priority ];
 	}
 
 	/**
